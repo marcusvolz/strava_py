@@ -4,6 +4,7 @@ import shutil
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from stravavis.process_data import process_data, process_file, process_tcx
 
@@ -12,6 +13,7 @@ GPX_FILE = TESTS_DIR / "gpx" / "activity_7348460494.gpx"
 TCX_FILE = TESTS_DIR / "tcx" / "activity_synthetic_run.tcx"
 TCX_INDOOR = TESTS_DIR / "tcx" / "indoor-no-position.tcx"
 TCX_PARTIAL = TESTS_DIR / "tcx" / "partial-no-namespace.tcx"
+TCX_TWO_LAPS = TESTS_DIR / "tcx" / "two-laps.tcx"
 
 COLUMNS = ["lon", "lat", "ele", "time", "name", "dist"]
 
@@ -131,3 +133,13 @@ def test_process_file_uppercase_extension(tmp_path: Path) -> None:
 
     assert df is not None
     assert len(df) == 60
+
+
+def test_process_tcx_distance_continues_across_laps() -> None:
+    # Each Lap has its own Track, but distance shouldn't restart at each lap
+    df = process_tcx(str(TCX_TWO_LAPS))
+
+    assert df is not None
+    assert len(df) == 6
+    assert df["dist"].is_monotonic_increasing
+    assert df["dist"].tolist() == pytest.approx([0.001 * i for i in range(6)])

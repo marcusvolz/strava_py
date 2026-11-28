@@ -14,12 +14,12 @@ from rich.progress import track
 
 
 def process_file(fpath: str) -> pd.DataFrame | None:
-    suffix = fpath.lower()
-    if suffix.endswith(".gpx"):
+    suffix = Path(fpath).suffix.lower()
+    if suffix == ".gpx":
         df = process_gpx(fpath)
-    elif suffix.endswith(".fit"):
+    elif suffix == ".fit":
         df = process_fit(fpath)
-    elif suffix.endswith(".tcx"):
+    elif suffix == ".tcx":
         df = process_tcx(fpath)
     else:
         return None
@@ -160,14 +160,17 @@ def process_tcx(tcxfile: str) -> pd.DataFrame | None:
     name = []
     dist = []
 
+    # Keep counting distance across tracks: devices write one Track per Lap,
+    # so resetting per track would restart the distance at every lap
+    x0 = y0 = None
+    d0 = 0.0
+
     # Match on local names so files with or without the Garmin
     # TrainingCenterDatabase namespace are both handled
     for activity_track in root.iter():
         if _local_name(activity_track.tag) != "Track":
             continue
 
-        x0 = y0 = None
-        d0 = 0.0
         for point in activity_track:
             if _local_name(point.tag) != "Trackpoint":
                 continue
