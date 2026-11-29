@@ -7,7 +7,7 @@ from rich.progress import track
 
 def plot_landscape(df, output_file="landscape.png"):
     # Create a new figure
-    plt.figure()
+    fig, ax = plt.subplots()
 
     # Convert ele to numeric and normalise dist using vectorised groupby
     df = df.assign(
@@ -18,15 +18,20 @@ def plot_landscape(df, output_file="landscape.png"):
     )
 
     # Process and plot activities
-    for activity in track(df["name"].unique(), "Plotting activities"):
-        activity_data = df[df["name"] == activity]
+    activities = df.groupby("name", sort=False)
+    for _, activity_data in track(
+        activities, "Plotting activities", total=len(activities)
+    ):
         x = activity_data["dist_norm"]
         y = activity_data["ele"]
-        plt.fill_between(x, y, color="black", alpha=0.03, linewidth=0)
-        plt.plot(x, y, color="black", alpha=0.125, linewidth=0.25)
+        ax.fill_between(x, y, color="black", alpha=0.03, linewidth=0)
+        ax.plot(x, y, color="black", alpha=0.125, linewidth=0.25)
 
     # Update plot aesthetics
-    plt.axis("off")
-    plt.margins(0)
-    plt.subplots_adjust(left=0.05, right=0.95, bottom=0.05, top=0.95)
-    plt.savefig(output_file, dpi=600)
+    ax.axis("off")
+    ax.margins(0)
+    fig.subplots_adjust(left=0.05, right=0.95, bottom=0.05, top=0.95)
+    fig.savefig(output_file, dpi=600)
+
+    # Free the figure: pyplot keeps it alive otherwise
+    plt.close(fig)
