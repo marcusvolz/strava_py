@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities>
+    <Activity Sport="Running">
+      <Id>2022-05-17T07:30:00Z</Id>
+      <Lap StartTime="2022-05-17T07:30:00Z">
+        <Track>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:00Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0000000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>200.0</AltitudeMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:05Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0010000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>201.0</AltitudeMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:10Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0020000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>202.0</AltitudeMeters>
+          </Trackpoint>
+        </Track>
+      </Lap>
+      <Lap StartTime="2022-05-17T07:30:15Z">
+        <Track>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:15Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0030000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>203.0</AltitudeMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:20Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0040000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>204.0</AltitudeMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2022-05-17T07:30:25Z</Time>
+            <Position>
+              <LatitudeDegrees>45.0000000</LatitudeDegrees>
+              <LongitudeDegrees>7.0050000</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>205.0</AltitudeMeters>
+          </Trackpoint>
+        </Track>
+      </Lap>
+    </Activity>
+  </Activities>
+</TrainingCenterDatabase>
