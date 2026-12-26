@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from math import log, pi, tan
+from math import pi
 
 import matplotlib.pyplot as plt
+import numpy as np
 from rich.progress import track
 
 # Dummy units
@@ -21,7 +22,7 @@ def convert_y(lat):
     lat_rad = lat * pi / 180
 
     # Get y value
-    mercator_n = log(tan((pi / 4) + (lat_rad / 2)))
+    mercator_n = np.log(np.tan((pi / 4) + (lat_rad / 2)))
     y = (MAP_HEIGHT / 2) + (MAP_WIDTH * mercator_n / (2 * pi))
     return y
 
@@ -37,7 +38,7 @@ def plot_map(
     output_file="map.png",
 ):
     # Create a new figure
-    plt.figure()
+    fig, ax = plt.subplots()
 
     # Remove data outside the input ranges for lon / lat
     if lon_min is not None:
@@ -52,23 +53,21 @@ def plot_map(
     if lat_max is not None:
         df = df[df["lat"] <= lat_max]
 
-    # Create a list of activity names
-    activities = df["name"].unique()
-
     # Plot activities one by one
-    for activity in track(activities, "Plotting activities"):
-        x = df[df["name"] == activity]["lon"]
-        y = df[df["name"] == activity]["lat"]
-
+    activities = df.groupby("name", sort=False)
+    for _, activity in track(activities, "Plotting activities", total=len(activities)):
         # Transform to Mercator projection so maps aren't squashed away from equator
-        x = x.transform(convert_x)
-        y = y.transform(convert_y)
+        x = convert_x(activity["lon"].to_numpy())
+        y = convert_y(activity["lat"].to_numpy())
 
-        plt.plot(x, y, color="black", alpha=alpha, linewidth=linewidth)
+        ax.plot(x, y, color="black", alpha=alpha, linewidth=linewidth)
 
     # Update plot aesthetics
-    plt.axis("off")
-    plt.axis("equal")
-    plt.margins(0)
-    plt.subplots_adjust(left=0.05, right=0.95, bottom=0.05, top=0.95)
-    plt.savefig(output_file, dpi=600)
+    ax.axis("off")
+    ax.axis("equal")
+    ax.margins(0)
+    fig.subplots_adjust(left=0.05, right=0.95, bottom=0.05, top=0.95)
+    fig.savefig(output_file, dpi=600)
+
+    # Free the figure: pyplot keeps it alive otherwise
+    plt.close(fig)
